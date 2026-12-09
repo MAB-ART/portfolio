@@ -89,13 +89,18 @@ const PLAYGROUND = [
 
   // Menu: star beside the section you are in
   const navLinks = [...document.querySelectorAll(".nav nav a[href^='#']")];
-  const navObserver = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  navLinks.forEach(l => { const t = document.querySelector(l.getAttribute("href")); if (t) navObserver.observe(t); });
+  const navTargets = navLinks.map(l => document.querySelector(l.getAttribute("href")));
+  const markNav = () => {
+    const line = window.innerHeight * 0.4;
+    let cur = -1;
+    navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = navTargets.length - 1;
+    navLinks.forEach((l, i) => l.classList.toggle("active", i === cur));
+  };
+  let navTick = false;
+  window.addEventListener("scroll", () => { if (!navTick) { navTick = true; requestAnimationFrame(() => { navTick = false; markNav(); }); } }, { passive: true });
+  window.addEventListener("resize", markNav);
+  markNav();
 
 
   // Starfield + glowing wireframe landscape
