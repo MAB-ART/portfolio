@@ -18,9 +18,8 @@ const ARTWORK = [
 
 // ===== Playground: projects made just for fun =====
 const PLAYGROUND = [
-  { src: "", title: "Fun project one" },
-  { src: "", title: "Fun project two" },
-  { src: "", title: "Fun project three" },
+  { src: "images/resin-flaming-heart.jpg", title: "Flaming heart resin tile" },
+  { src: "images/resin-snake-roses.jpg", title: "Snake & roses resin tile" },
 ];
 
 {
