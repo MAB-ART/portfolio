@@ -8,6 +8,7 @@ const ARTWORK = [
   { src: "", title: "3D scene", category: "3D" },
   { src: "images/still-life-lucky-cat.jpg", title: "Still life with lucky cat", category: "Digital Art" },
   { src: "images/flower-crown-portrait.jpg", title: "Flower crown portrait", category: "Digital Art" },
+  { src: "images/winter-officer.jpg", title: "Winter officer", category: "Digital Art", tag: "Commission" },
   { src: "images/lady-with-a-book.jpg", title: "Lady with a book", category: "Pixel Art" },
   { src: "", title: "Pixel sprite", category: "Pixel Art" },
   { src: "", title: "2D animation", category: "Animation" },
@@ -40,6 +41,7 @@ const PLAYGROUND = [
     img.loading = "lazy"; img.src = a.url; img.alt = a.title;
     const cap = document.createElement("figcaption");
     cap.textContent = a.title;
+    if (a.tag) { const t = document.createElement("span"); t.className = "tag-pill"; t.textContent = a.tag; cap.append(" ", t); }
     fig.append(img, cap);
     fig.addEventListener("click", () => openLb(list, i));
     fig.addEventListener("keydown", e => { if (e.key === "Enter") openLb(list, i); });
@@ -72,7 +74,7 @@ const PLAYGROUND = [
   const lbImg = document.getElementById("lb-img");
   const lbCap = document.getElementById("lb-cap");
   let idx = 0;
-  const show = () => { const a = lbList[idx]; lbImg.src = a.url; lbImg.alt = a.title; lbCap.textContent = a.title; };
+  const show = () => { const a = lbList[idx]; lbImg.src = a.url; lbImg.alt = a.title; lbCap.textContent = a.title + (a.tag ? " · " + a.tag : ""); };
   function openLb(list, i) { lbList = list; idx = i; show(); lb.hidden = false; }
   const step = d => { idx = (idx + d + lbList.length) % lbList.length; show(); };
   lb.querySelector(".lb-close").onclick = () => (lb.hidden = true);

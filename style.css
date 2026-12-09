@@ -93,6 +93,7 @@ section { padding: clamp(64px, 10vw, 130px) max(5vw, 16px); max-width: 1100px; m
 .tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--box); outline: 1px solid transparent; transition: outline-color .2s, box-shadow .2s; }
 .tile:hover img, .tile:focus-visible img { outline-color: var(--pink); box-shadow: 0 0 24px var(--glow); }
 .tile:focus-visible { outline: none; }
+.tag-pill { font: .62rem Silkscreen, monospace; text-transform: uppercase; letter-spacing: .06em; font-style: normal; color: var(--pink); border: 1px solid var(--pink); padding: 1px 6px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
 .tile figcaption { font-style: italic; color: var(--muted); padding-top: 10px; }
 
 /* About */
