@@ -4,27 +4,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MAB-ART · Handgemachte Plüschtiere</title>
-  <meta name="claude:search" content="A minimalist dark artist portfolio for handmade plush and craft work. Ornate Victorian gothic lettering on near-black, small diamond ornaments, a calm photo grid with category filters and a full-screen viewer, a short about section and contact links. Quiet, elegant, gothic.">
+  <meta name="claude:search" content="A dark gothic artist portfolio with a retro arcade twist, for handmade plush and craft work. Ornate Victorian lettering glows pink over a starfield and a moving wireframe grid landscape, with pixel hearts, a pixel battery, four-point sparkles and pixel-bordered buttons. A calm photo gallery with filters and a full-screen viewer, about and contact sections. Synthwave, vaporwave, y2k.">
   <meta name="description" content="MAB-ART: handgemachte Plüschtiere, Handarbeit und Kunst. Unikate mit Liebe gemacht.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Silkscreen&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pxheart" viewBox="0 0 7 6" shape-rendering="crispEdges"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0z"/></symbol>
+  </svg>
+
   <header class="nav">
-    <a class="brand" href="#start">MAB-ART</a>
+    <div class="hud">
+      <span class="lives" aria-hidden="true"><svg><use href="#pxheart"/></svg><svg><use href="#pxheart"/></svg><svg><use href="#pxheart"/></svg></span>
+      <a class="brand" href="#start">MAB-ART</a>
+    </div>
     <nav>
       <a href="#werke">Werke</a>
       <a href="#ueber-mich">Über mich</a>
       <a href="#kontakt">Kontakt</a>
+      <svg class="battery" viewBox="0 0 26 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h23v3h3v6h-3v3H0zM2 2v8h19V2z"/><rect x="4" y="4" width="4" height="4"/><rect x="10" y="4" width="4" height="4"/></svg>
     </nav>
   </header>
 
   <main>
     <section id="start" class="hero">
-      <h1>MAB-ART</h1>
-      <p class="tag"><i>✦</i> Handgemachte Plüschtiere &amp; Handarbeit <i>✦</i></p>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="hello"><i>⁘</i> Hallo und <i>⁘</i></p>
+        <h1>Willkommen</h1>
+        <p class="name">bei MAB-ART</p>
+        <div class="sparks" aria-hidden="true"><svg class="s1"><use href="#spark"/></svg><svg class="s2"><use href="#spark"/></svg><svg class="s3"><use href="#spark"/></svg></div>
+        <p class="tag">Handgemachte Plüschtiere &amp; Handarbeit</p>
+        <div class="btns">
+          <svg class="cursor" aria-hidden="true"><use href="#pxheart"/></svg>
+          <a class="px-btn" href="#werke">Werke ansehen</a>
+          <a class="px-btn" href="#kontakt">Kontakt</a>
+        </div>
+      </div>
     </section>
 
     <section id="werke" class="works">
@@ -45,14 +65,14 @@
     </section>
 
     <section id="kontakt" class="contact">
-      <p class="orn">✦</p>
+      <svg class="orn" aria-hidden="true"><use href="#spark"/></svg>
       <h2>Kontakt</h2>
       <p>Für Anfragen und Auftragsarbeiten:</p>
       <a class="mail" href="mailto:hallo@example.com">hallo@example.com</a>
       <ul class="links">
-        <li><a href="https://www.ebay.de/" target="_blank" rel="noopener">eBay</a></li>
-        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a class="px-btn sm" href="https://www.ebay.de/" target="_blank" rel="noopener">eBay</a></li>
+        <li><a class="px-btn sm" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a class="px-btn sm" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
       </ul>
     </section>
   </main>

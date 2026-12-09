@@ -73,4 +73,58 @@ const ARTWORK = [
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Starfield + glowing wireframe landscape
+  const cv = document.getElementById("sky");
+  if (cv && cv.getContext) {
+    const ctx = cv.getContext("2d");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random() * 0.75, r: Math.random() * 1.3 + 0.3, p: Math.random() * 6.28 }));
+    let W = 0, H = 0;
+    const size = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * d; cv.height = H * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    const height = (x, z, t) =>
+      Math.sin(x * 0.28 + t * 0.6) * Math.cos(z * 0.32 - t * 0.3) * 1.6 +
+      Math.sin(z * 0.22 + x * 0.12) * 1.1 + Math.abs(x) * 0.12;
+    const frame = ms => {
+      const t = still ? 0 : ms / 4000;
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(s.p + t * 2));
+        ctx.fillStyle = "#f6dde9";
+        ctx.fillRect(s.x * W, s.y * H, s.r, s.r);
+      }
+      ctx.globalAlpha = 1;
+      const horizon = H * 0.56, fov = Math.max(W, H) * 0.55, cam = 3.4;
+      const xs = [], zs = [];
+      for (let x = -24; x <= 24; x += 1) xs.push(x);
+      for (let z = 2; z <= 30; z += 0.9) zs.push(z);
+      const P = (x, z) => [W / 2 + (x * fov) / z, horizon + ((cam - height(x, z, t)) * fov) / z * 0.55];
+      ctx.lineWidth = 1;
+      ctx.shadowColor = "rgba(240,124,198,.8)";
+      ctx.shadowBlur = 6;
+      for (const z of zs) {
+        ctx.strokeStyle = `rgba(240,124,198,${Math.min(1, 1.6 - z / 22).toFixed(2)})`;
+        ctx.beginPath();
+        xs.forEach((x, i) => { const [a, b] = P(x, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(240,124,198,.55)";
+      for (const x of xs) {
+        ctx.beginPath();
+        zs.forEach((z, i) => { const [a, b] = P(x, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); });
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      if (!still) requestAnimationFrame(frame);
+    };
+    const skyObserver = new ResizeObserver(() => { size(); if (still) frame(0); });
+    skyObserver.observe(cv);
+    size();
+    requestAnimationFrame(frame);
+  }
 }
