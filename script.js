@@ -80,7 +80,8 @@ const ARTWORK = [
     const ctx = cv.getContext("2d");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random() * 0.75, r: Math.random() * 1.3 + 0.3, p: Math.random() * 6.28 }));
-    let W = 0, H = 0;
+    let W = 0, H = 0, btnLine = 0;
+    const btns = document.querySelector(".btns");
     const size = () => {
       const d = Math.min(window.devicePixelRatio || 1, 2);
       W = cv.clientWidth; H = cv.clientHeight;
@@ -92,6 +93,7 @@ const ARTWORK = [
       Math.sin(z * 0.22 + x * 0.12) * 1.1 + Math.abs(x) * 0.12;
     const frame = ms => {
       const t = still ? 0 : ms / 4000;
+      btnLine = btns ? btns.getBoundingClientRect().bottom - cv.getBoundingClientRect().top : 0;
       ctx.clearRect(0, 0, W, H);
       for (const s of stars) {
         ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(s.p + t * 2));
@@ -99,7 +101,7 @@ const ARTWORK = [
         ctx.fillRect(s.x * W, s.y * H, s.r, s.r);
       }
       ctx.globalAlpha = 1;
-      const horizon = H * 0.56, fov = Math.max(W, H) * 0.55, cam = 3.4;
+      const horizon = Math.max(H * 0.56, btnLine + 24), fov = Math.max(W, H) * 0.55, cam = 3.4;
       const xs = [], zs = [];
       for (let x = -24; x <= 24; x += 1) xs.push(x);
       for (let z = 2; z <= 30; z += 0.9) zs.push(z);
