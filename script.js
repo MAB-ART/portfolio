@@ -1,80 +1,94 @@
-// ===== Your artwork =====
-// To add a piece: put the image in the "images" folder and add a line below.
-// "category" controls the filter buttons above the gallery.
+// ===== Deine Werke =====
+// So fügst du ein Bild hinzu: Lege das Foto in den Ordner "images"
+// und ergänze unten eine Zeile, z. B.:
+//   { src: "images/hase.jpg", title: "Hase Lotte", category: "Plüschtiere" },
+// category muss "Plüschtiere", "Handarbeit" oder "Kunst" sein.
 const ARTWORK = [
-  { src: "", title: "Plush piece one",  category: "Plush" },
-  { src: "", title: "Plush piece two",  category: "Plush" },
-  { src: "", title: "Craft piece one",  category: "Crafts" },
-  { src: "", title: "Plush piece three", category: "Plush" },
-  { src: "", title: "Drawing one",      category: "Art" },
-  { src: "", title: "Craft piece two",  category: "Crafts" },
-  { src: "", title: "Plush piece four", category: "Plush" },
-  { src: "", title: "Drawing two",      category: "Art" },
-  { src: "", title: "Craft piece three", category: "Crafts" },
+  { src: "", title: "Kuschelhase", category: "Plüschtiere" },
+  { src: "", title: "Kleiner Bär", category: "Plüschtiere" },
+  { src: "", title: "Hühnchen", category: "Plüschtiere" },
+  { src: "", title: "Kätzchen", category: "Plüschtiere" },
+  { src: "", title: "Schlüsselanhänger", category: "Handarbeit" },
+  { src: "", title: "Gehäkelte Blumen", category: "Handarbeit" },
+  { src: "", title: "Geschenkset", category: "Handarbeit" },
+  { src: "", title: "Skizze", category: "Kunst" },
+  { src: "", title: "Zeichnung", category: "Kunst" },
 ];
 
-// Soft placeholder image used until real photos are added
-function placeholder(i, label) {
-  const tones = ["#f3d9d6", "#e8e1f2", "#dcebe3", "#f6e6cf", "#e2ecf4"];
-  const h = [360, 460, 300, 420, 380][i % 5];
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='${h}'>
-    <rect width='100%' height='100%' fill='${tones[i % tones.length]}'/>
-    <text x='50%' y='50%' font-family='Georgia' font-size='20' fill='#7a6f6b' text-anchor='middle'>${label}</text></svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
+{
+  // Pastel placeholder until real photos are added
+  const tones = [["#ffe1ec", "#f47aae"], ["#efe3fb", "#a77fd0"], ["#dff4f3", "#4fb3b2"], ["#f1f6dc", "#98ad4a"], ["#fff3c9", "#d8a91c"]];
+  const placeholder = (i, label) => {
+    const [bg, fg] = tones[i % tones.length];
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='400' height='400' fill='${bg}'/>` +
+      `<path transform='translate(160 150) scale(2.5)' fill='${fg}' opacity='.55' d='M16 29S0 19.5 0 9A8.5 8.5 0 0 1 16 4.5 8.5 8.5 0 0 1 32 9c0 10.5-16 20-16 20z'/>` +
+      `<text x='200' y='300' font-family='sans-serif' font-size='22' fill='${fg}' text-anchor='middle'>Foto folgt</text></svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  };
+  const items = ARTWORK.map((a, i) => ({ ...a, url: a.src || placeholder(i, a.title) }));
 
-const items = ARTWORK.map((a, i) => ({ ...a, url: a.src || placeholder(i, a.title) }));
-const gallery = document.getElementById("gallery");
-const filters = document.querySelector(".filters");
-let visible = items;
-
-function render(cat) {
-  visible = cat === "All" ? items : items.filter(a => a.category === cat);
-  gallery.innerHTML = "";
-  visible.forEach((a, i) => {
-    const fig = document.createElement("figure");
-    fig.className = "tile";
-    fig.tabIndex = 0;
-    fig.innerHTML = `<img loading="lazy" alt=""><figcaption></figcaption>`;
-    fig.querySelector("img").src = a.url;
-    fig.querySelector("img").alt = a.title;
-    fig.querySelector("figcaption").textContent = a.title;
-    fig.addEventListener("click", () => openLb(i));
-    fig.addEventListener("keydown", e => { if (e.key === "Enter") openLb(i); });
-    gallery.appendChild(fig);
+  // Galleries
+  const lists = {};
+  document.querySelectorAll(".gallery").forEach(g => {
+    const list = items.filter(a => a.category === g.dataset.cat);
+    lists[g.dataset.cat] = list;
+    if (!list.length) { g.innerHTML = '<p class="empty">Bald gibt es hier mehr zu sehen!</p>'; return; }
+    list.forEach((a, i) => {
+      const fig = document.createElement("figure");
+      fig.className = "tile";
+      fig.tabIndex = 0;
+      const img = document.createElement("img");
+      img.loading = "lazy"; img.src = a.url; img.alt = a.title;
+      const cap = document.createElement("figcaption");
+      cap.textContent = a.title;
+      fig.append(img, cap);
+      fig.addEventListener("click", () => openLb(list, i));
+      fig.addEventListener("keydown", e => { if (e.key === "Enter") openLb(list, i); });
+      g.appendChild(fig);
+    });
   });
-  filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.textContent === cat));
+
+  // Star-burst sticker shapes
+  const burst = (pts, inner) => {
+    const p = [];
+    for (let i = 0; i < pts * 2; i++) {
+      const r = i % 2 ? inner : 50, a = (Math.PI * i) / pts;
+      p.push(`${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`);
+    }
+    return `polygon(${p.join(",")})`;
+  };
+  document.querySelectorAll(".burst").forEach(el => (el.style.clipPath = burst(14, 42)));
+  document.querySelectorAll(".sun").forEach(el => (el.style.clipPath = burst(12, 38)));
+
+  // Tabs (routing on #hash)
+  const panels = [...document.querySelectorAll(".panel")];
+  const tabs = [...document.querySelectorAll(".tab")];
+  const show = () => {
+    const id = panels.some(p => "#" + p.id === location.hash) ? location.hash.slice(1) : "ueber-mich";
+    panels.forEach(p => p.classList.toggle("on", p.id === id));
+    tabs.forEach(t => t.setAttribute("aria-selected", t.getAttribute("href") === "#" + id));
+  };
+  window.addEventListener("hashchange", () => { show(); window.scrollTo({ top: 0 }); });
+  show();
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  let cur = [], idx = 0;
+  const render = () => { const a = cur[idx]; lbImg.src = a.url; lbImg.alt = a.title; lbCap.textContent = a.title; };
+  function openLb(list, i) { cur = list; idx = i; render(); lb.hidden = false; }
+  const step = d => { idx = (idx + d + cur.length) % cur.length; render(); };
+  lb.querySelector(".lb-close").onclick = () => (lb.hidden = true);
+  lb.querySelector(".lb-prev").onclick = () => step(-1);
+  lb.querySelector(".lb-next").onclick = () => step(1);
+  lb.addEventListener("click", e => { if (e.target === lb) lb.hidden = true; });
+  document.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lb.hidden = true;
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
 }
-
-["All", ...new Set(items.map(a => a.category))].forEach(cat => {
-  const b = document.createElement("button");
-  b.textContent = cat;
-  b.setAttribute("role", "tab");
-  b.addEventListener("click", () => render(cat));
-  filters.appendChild(b);
-});
-render("All");
-
-// Lightbox
-const lb = document.getElementById("lightbox");
-const lbImg = document.getElementById("lb-img");
-const lbCap = document.getElementById("lb-cap");
-let cur = 0;
-function openLb(i) { cur = i; showLb(); lb.hidden = false; }
-function showLb() {
-  const a = visible[cur];
-  lbImg.src = a.url; lbImg.alt = a.title; lbCap.textContent = a.title;
-}
-function step(d) { cur = (cur + d + visible.length) % visible.length; showLb(); }
-lb.querySelector(".lb-close").onclick = () => (lb.hidden = true);
-lb.querySelector(".lb-prev").onclick = () => step(-1);
-lb.querySelector(".lb-next").onclick = () => step(1);
-lb.addEventListener("click", e => { if (e.target === lb) lb.hidden = true; });
-document.addEventListener("keydown", e => {
-  if (lb.hidden) return;
-  if (e.key === "Escape") lb.hidden = true;
-  if (e.key === "ArrowLeft") step(-1);
-  if (e.key === "ArrowRight") step(1);
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();

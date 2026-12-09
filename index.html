@@ -1,75 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Artist Name · Handmade Art &amp; Plush</title>
-  <meta name="claude:search" content="An artist portfolio website for handmade plush and craft work. Visitors browse a filterable gallery with a full-screen image viewer, read an about section and find contact links. Soft cream and rose palette with an elegant serif heading.">
-  <meta name="description" content="Portfolio of Artist Name: handmade plush, crafts and art.">
+  <title>MAB-ART · Handgemachte Plüschtiere</title>
+  <meta name="claude:search" content="A playful pink artist portfolio for handmade plush and craft work. Coloured folder tabs switch between an about page with a polaroid photo, sticker-style badges and contact card, and photo galleries with a full-screen viewer. Pastel pink, lilac, teal and lime, rounded hand-lettered type.">
+  <meta name="description" content="MAB-ART: handgemachte Plüschtiere, Handarbeit und Kunst. Unikate mit Liebe gemacht.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Gochi+Hand&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top">Artist Name</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 32 29"><path d="M16 29S0 19.5 0 9A8.5 8.5 0 0 1 16 4.5 8.5 8.5 0 0 1 32 9c0 10.5-16 20-16 20z"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l3 7 7.5.6-5.7 5 1.8 7.4L12 17.6l-6.6 3.9 1.8-7.4-5.7-5 7.5-.6z"/></symbol>
+    <symbol id="squiggle" viewBox="0 0 80 30"><path d="M3 22c8-18 18 6 10 8s2-22 14-16 4 16 14 10 6-20 18-14 2 14 18 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="frame">
+    <svg class="corner-heart" aria-hidden="true"><use href="#heart"/></svg>
+
+    <nav class="tabs" role="tablist" aria-label="Bereiche">
+      <a href="#ueber-mich" class="tab t-cream" role="tab">Über mich</a>
+      <a href="#pluesch" class="tab t-lilac" role="tab">Plüschtiere</a>
+      <a href="#handarbeit" class="tab t-teal" role="tab">Handarbeit</a>
+      <a href="#kunst" class="tab t-lime" role="tab">Kunst</a>
     </nav>
-  </header>
 
-  <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Handmade plush &amp; art</p>
-      <h1>Soft things, made with care.</h1>
-      <p class="lede">A one-line description of what you make and what makes it special goes here.</p>
-      <a class="button" href="#work">See the work</a>
-    </section>
+    <main class="card">
+      <!-- ÜBER MICH -->
+      <section id="ueber-mich" class="panel about">
+        <div class="polaroid">
+          <div class="photo" id="about-photo"><span>Dein Foto</span></div>
+          <p class="hand">Plüsch &amp; Handarbeit<br>mit ganz viel Liebe</p>
+          <svg class="doodle d-star1"><use href="#star"/></svg>
+          <svg class="doodle d-star2"><use href="#star"/></svg>
+          <svg class="doodle d-squig"><use href="#squiggle"/></svg>
+        </div>
 
-    <section id="work" class="work">
-      <div class="section-head">
-        <h2>Work</h2>
-        <div class="filters" role="tablist" aria-label="Filter work"></div>
-      </div>
-      <div class="gallery" id="gallery"></div>
-    </section>
+        <div class="intro">
+          <h1 class="name">MAB<svg class="name-heart" aria-hidden="true"><use href="#heart"/></svg>ART</h1>
+          <div class="box bio">
+            <p>Hier steht ein kurzer Text über dich: wer du bist, was du machst und was deine Stücke besonders macht. Zum Beispiel: Ich nähe und häkle <b>einzigartige Plüschtiere</b>, <b>Kuschelfreunde</b> und <b>kleine Geschenke</b>, jedes Stück ein Unikat.</p>
+          </div>
+        </div>
 
-    <section id="about" class="about">
-      <div class="about-photo" aria-hidden="true"><span>Your photo</span></div>
-      <div class="about-text">
-        <h2>About</h2>
-        <p>Short bio goes here: who you are, what you make, and how you got started. Two or three sentences is plenty.</p>
-        <p>A second paragraph can cover your materials, process, or what inspires you.</p>
-      </div>
-    </section>
+        <div class="contact">
+          <h2 class="pill p-pink">Kontakt</h2>
+          <ul class="box contact-list">
+            <li><svg viewBox="0 0 24 24" class="ic c-teal"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Deutschland</li>
+            <li><svg viewBox="0 0 24 24" class="ic c-pink"><path d="M3 5h18v14H3zm2 2v.4l7 4.6 7-4.6V7zm14 2.8-7 4.6-7-4.6V17h14z"/></svg><a href="mailto:hallo@example.com">hallo@example.com</a></li>
+            <li><svg viewBox="0 0 24 24" class="ic c-lilac"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.5-3.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><a href="https://www.instagram.com/" target="_blank" rel="noopener">@deinname</a></li>
+          </ul>
+          <svg class="doodle d-heart"><use href="#heart"/></svg>
+        </div>
 
-    <section id="contact" class="contact">
-      <h2>Contact</h2>
-      <p>Commissions, questions or just saying hi: get in touch.</p>
-      <ul class="links">
-        <li><a href="mailto:hello@example.com">Email</a></li>
-        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.ebay.de/" target="_blank" rel="noopener">eBay shop</a></li>
-      </ul>
-    </section>
-  </main>
+        <div class="skills">
+          <h2 class="pill p-pink">Was ich mache</h2>
+          <div class="stickers">
+            <span class="st burst s-pink"><b class="script">kuschel</b>tiere</span>
+            <span class="st ribbon s-teal">handgenäht</span>
+            <span class="st arch s-lime"><svg class="face" aria-hidden="true"><use href="#heart"/></svg><b class="script">häkeln &amp;</b>nähen</span>
+            <span class="st sun s-yellow">Unikate</span>
+            <span class="st long s-lilac script">Geschenkideen</span>
+            <span class="st rect s-red">Auftragsarbeiten</span>
+            <svg class="doodle d-star3"><use href="#star"/></svg>
+          </div>
+        </div>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Artist Name</p>
-    <a href="impressum.html">Impressum</a>
-  </footer>
+        <div class="find">
+          <h2 class="pill p-pink">Hier findest du mich</h2>
+          <div class="box shops">
+            <a class="shop sh-blue" href="https://www.ebay.de/" target="_blank" rel="noopener"><span>eBay</span><small>Shop</small></a>
+            <a class="shop sh-lilac" href="https://www.instagram.com/" target="_blank" rel="noopener"><span>Insta</span><small>Instagram</small></a>
+            <a class="shop sh-yellow" href="#pluesch"><span>Neu</span><small>Galerie</small></a>
+            <a class="shop sh-pink" href="mailto:hallo@example.com"><span>Mail</span><small>Anfrage</small></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERIEN -->
+      <section id="pluesch" class="panel gallery-panel">
+        <h2 class="pill p-lilac">Plüschtiere</h2>
+        <p class="hand lead">Jedes Tier ist ein handgenähtes Unikat.</p>
+        <div class="gallery" data-cat="Plüschtiere"></div>
+      </section>
+      <section id="handarbeit" class="panel gallery-panel">
+        <h2 class="pill p-teal">Handarbeit</h2>
+        <p class="hand lead">Gehäkeltes, Genähtes und kleine Geschenke.</p>
+        <div class="gallery" data-cat="Handarbeit"></div>
+      </section>
+      <section id="kunst" class="panel gallery-panel">
+        <h2 class="pill p-lime">Kunst</h2>
+        <p class="hand lead">Zeichnungen und Ideen.</p>
+        <div class="gallery" data-cat="Kunst"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>© <span id="year"></span> MAB-ART</span>
+      <a href="impressum.html">Impressum</a>
+    </footer>
+  </div>
 
   <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" aria-label="Close">×</button>
-    <button class="lb-prev" aria-label="Previous">‹</button>
-    <figure>
-      <img id="lb-img" alt="">
-      <figcaption id="lb-cap"></figcaption>
-    </figure>
-    <button class="lb-next" aria-label="Next">›</button>
+    <button class="lb-close" aria-label="Schließen">×</button>
+    <button class="lb-prev" aria-label="Vorheriges">‹</button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap" class="hand"></figcaption></figure>
+    <button class="lb-next" aria-label="Nächstes">›</button>
   </div>
 
   <script src="script.js"></script>
