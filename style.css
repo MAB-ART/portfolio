@@ -81,6 +81,8 @@ section { padding: clamp(64px, 10vw, 130px) max(5vw, 16px); max-width: 1100px; m
 .filters button[aria-selected="true"] { color: var(--pink); text-shadow: 0 0 8px var(--glow); }
 .filters button[aria-selected="true"]::before { content: "✦ "; }
 
+.play { padding-top: 0; }
+.play .sub { margin: 0; color: var(--muted); font-style: italic; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 40px 28px; }
 .tile { margin: 0; cursor: zoom-in; }
 .tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--box); outline: 1px solid transparent; transition: outline-color .2s, box-shadow .2s; }

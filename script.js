@@ -14,6 +14,13 @@ const ARTWORK = [
   { src: "", title: "Sketch", category: "Art" },
 ];
 
+// ===== Playground: projects made just for fun =====
+const PLAYGROUND = [
+  { src: "", title: "Fun project one" },
+  { src: "", title: "Fun project two" },
+  { src: "", title: "Fun project three" },
+];
+
 {
   const placeholder = () => {
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500'><rect width='400' height='500' fill='#1d1b1c'/>` +
@@ -22,6 +29,21 @@ const ARTWORK = [
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   };
   const items = ARTWORK.map(a => ({ ...a, url: a.src || placeholder() }));
+  const play = PLAYGROUND.map(a => ({ ...a, url: a.src || placeholder() }));
+  let lbList = items;
+  const tile = (a, list, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "tile";
+    fig.tabIndex = 0;
+    const img = document.createElement("img");
+    img.loading = "lazy"; img.src = a.url; img.alt = a.title;
+    const cap = document.createElement("figcaption");
+    cap.textContent = a.title;
+    fig.append(img, cap);
+    fig.addEventListener("click", () => openLb(list, i));
+    fig.addEventListener("keydown", e => { if (e.key === "Enter") openLb(list, i); });
+    return fig;
+  };
 
   const gallery = document.getElementById("gallery");
   const filters = document.querySelector(".filters");
@@ -29,19 +51,7 @@ const ARTWORK = [
   const render = cat => {
     visible = cat === "All" ? items : items.filter(a => a.category === cat);
     gallery.innerHTML = "";
-    visible.forEach((a, i) => {
-      const fig = document.createElement("figure");
-      fig.className = "tile";
-      fig.tabIndex = 0;
-      const img = document.createElement("img");
-      img.loading = "lazy"; img.src = a.url; img.alt = a.title;
-      const cap = document.createElement("figcaption");
-      cap.textContent = a.title;
-      fig.append(img, cap);
-      fig.addEventListener("click", () => openLb(i));
-      fig.addEventListener("keydown", e => { if (e.key === "Enter") openLb(i); });
-      gallery.appendChild(fig);
-    });
+    visible.forEach((a, i) => gallery.appendChild(tile(a, visible, i)));
     filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.textContent === cat));
   };
   ["All", ...new Set(items.map(a => a.category))].forEach(cat => {
@@ -53,14 +63,17 @@ const ARTWORK = [
   });
   render("All");
 
+  const playGrid = document.getElementById("play-gallery");
+  if (playGrid) play.forEach((a, i) => playGrid.appendChild(tile(a, play, i)));
+
   // Lightbox
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
   const lbCap = document.getElementById("lb-cap");
   let idx = 0;
-  const show = () => { const a = visible[idx]; lbImg.src = a.url; lbImg.alt = a.title; lbCap.textContent = a.title; };
-  function openLb(i) { idx = i; show(); lb.hidden = false; }
-  const step = d => { idx = (idx + d + visible.length) % visible.length; show(); };
+  const show = () => { const a = lbList[idx]; lbImg.src = a.url; lbImg.alt = a.title; lbCap.textContent = a.title; };
+  function openLb(list, i) { lbList = list; idx = i; show(); lb.hidden = false; }
+  const step = d => { idx = (idx + d + lbList.length) % lbList.length; show(); };
   lb.querySelector(".lb-close").onclick = () => (lb.hidden = true);
   lb.querySelector(".lb-prev").onclick = () => step(-1);
   lb.querySelector(".lb-next").onclick = () => step(1);
