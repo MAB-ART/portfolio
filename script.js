@@ -8,7 +8,7 @@ const ARTWORK = [
   { src: "", title: "3D scene", category: "3D" },
   { src: "images/still-life-lucky-cat.jpg", title: "Still life with lucky cat", category: "Digital Art" },
   { src: "images/flower-crown-portrait.jpg", title: "Flower crown portrait", category: "Digital Art" },
-  { src: "", title: "Pixel scene", category: "Pixel Art" },
+  { src: "images/lady-with-a-book.jpg", title: "Lady with a book", category: "Pixel Art" },
   { src: "", title: "Pixel sprite", category: "Pixel Art" },
   { src: "", title: "2D animation", category: "Animation" },
   { src: "", title: "Campaign", category: "Marketing" },
