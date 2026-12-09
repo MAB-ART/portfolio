@@ -4,115 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MAB-ART · Handgemachte Plüschtiere</title>
-  <meta name="claude:search" content="A soft pink one-page artist portfolio for handmade plush and craft work. Ornate Victorian gothic lettering over clouds and floating photo cards, a blob-framed about photo, sticker badges, a filterable photo gallery with a full-screen viewer and a contact section. Pastel pink and cream, playful and girly.">
+  <meta name="claude:search" content="A minimalist dark artist portfolio for handmade plush and craft work. Ornate Victorian gothic lettering on near-black, small diamond ornaments, a calm photo grid with category filters and a full-screen viewer, a short about section and contact links. Quiet, elegant, gothic.">
   <meta name="description" content="MAB-ART: handgemachte Plüschtiere, Handarbeit und Kunst. Unikate mit Liebe gemacht.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="cloud" viewBox="0 0 200 110"><path d="M38 108a36 36 0 0 1-6-71 44 44 0 0 1 80-20 34 34 0 0 1 52 22 34 34 0 0 1 2 69z"/></symbol>
-  </svg>
-
   <header class="nav">
+    <a class="brand" href="#start">MAB-ART</a>
     <nav>
-      <a href="#start">Start</a>
+      <a href="#werke">Werke</a>
       <a href="#ueber-mich">Über mich</a>
-      <a href="#galerie">Galerie</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
-    <a class="btn small" href="#kontakt">Anfrage</a>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section id="start" class="hero pink">
-      <svg class="cloud c1"><use href="#cloud"/></svg>
-      <svg class="cloud c2"><use href="#cloud"/></svg>
-      <svg class="cloud c3"><use href="#cloud"/></svg>
-      <div class="phone ph1" data-pick="0"></div>
-      <div class="phone ph2" data-pick="1"></div>
-      <div class="phone ph3" data-pick="4"></div>
-      <div class="hero-text">
-        <h1 class="wavy">MAB<span>-</span>ART</h1>
-        <p>Handgemachte Plüschtiere und Handarbeit aus Deutschland. Jedes Stück ein Unikat, genäht und gehäkelt mit ganz viel Liebe.</p>
-      </div>
+    <section id="start" class="hero">
+      <h1>MAB-ART</h1>
+      <p class="tag"><i>✦</i> Handgemachte Plüschtiere &amp; Handarbeit <i>✦</i></p>
     </section>
 
-    <!-- ABOUT -->
-    <section id="ueber-mich" class="about cream">
-      <div class="about-pic">
-        <span class="hello">hallo!</span>
-        <div class="blob" id="about-photo"><span>Dein Foto</span></div>
-      </div>
-      <div class="about-text">
-        <h2>ich bin MAB.</h2>
-        <p>Hier steht ein kurzer Text über dich: wer du bist und wie du zum Nähen und Häkeln gekommen bist.</p>
-        <p>Ein zweiter Absatz kann erzählen, was deine Stücke besonders macht: deine Materialien, deine Ideen oder für wen du am liebsten etwas machst.</p>
-        <p>Zum Schluss ein Satz, der zum Stöbern oder Anfragen einlädt.</p>
-      </div>
-    </section>
-
-    <!-- BAND -->
-    <section class="band">
-      <div class="socials">
-        <a href="https://www.ebay.de/" target="_blank" rel="noopener"><b>eBay</b><small>@deinshop</small></a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener"><b>Instagram</b><small>@deinname</small></a>
-        <a href="https://www.tiktok.com/" target="_blank" rel="noopener"><b>TikTok</b><small>@deinname</small></a>
-        <a href="https://www.pinterest.de/" target="_blank" rel="noopener"><b>Pinterest</b><small>@deinname</small></a>
-      </div>
-      <div class="make">
-        <h2>was ich<small>mache</small></h2>
-        <div class="stickers">
-          <span class="st burst">Kuschel&shy;tiere</span>
-          <span class="st ribbon">handgenäht</span>
-          <span class="st round">Häkeln &amp; Nähen</span>
-          <span class="st sun">Unikate</span>
-          <span class="st pillw">Geschenkideen</span>
-          <span class="st rect">Auftragsarbeiten</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section id="galerie" class="gallery-sec cream">
-      <div class="gal-head">
-        <h2>meine<small>Werke</small></h2>
+    <section id="werke" class="works">
+      <div class="head">
+        <h2>Werke</h2>
         <div class="filters" role="tablist" aria-label="Kategorie"></div>
       </div>
       <div class="gallery" id="gallery"></div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta pink">
-      <svg class="cloud c4"><use href="#cloud"/></svg>
-      <svg class="cloud c5"><use href="#cloud"/></svg>
-      <div class="phone ph4" data-pick="2"></div>
-      <div class="phone ph5" data-pick="5"></div>
-      <h2 class="wavy">lust auf<br>ein unikat?</h2>
-      <p class="cta-links"><a href="#galerie">Galerie</a><a href="https://www.ebay.de/" target="_blank" rel="noopener">eBay-Shop</a><a href="#kontakt">Auftragsarbeiten</a></p>
-      <a class="btn" href="#kontakt">Schreib mir</a>
+    <section id="ueber-mich" class="about">
+      <div class="photo" id="about-photo"><span>Foto</span></div>
+      <div class="text">
+        <h2>Über mich</h2>
+        <p>Hier steht ein kurzer Text über dich: wer du bist, was du machst und wie du dazu gekommen bist.</p>
+        <p>Ein zweiter Satz über deine Materialien, deine Ideen oder was jedes Stück besonders macht.</p>
+      </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="kontakt" class="contact cream">
-      <div class="blob b2" id="contact-photo"><span>Foto</span></div>
-      <div class="contact-text">
-        <h2 class="wavy sm">schreib<br>mir!</h2>
-        <dl>
-          <dt>E-Mail</dt>
-          <dd><a href="mailto:hallo@example.com">hallo@example.com</a></dd>
-          <dt>Shop</dt>
-          <dd><a href="https://www.ebay.de/" target="_blank" rel="noopener">eBay: deinshop</a></dd>
-        </dl>
-        <div class="icons">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.5-3.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></a>
-          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.5 2c.3 2.6 1.9 4.3 4.5 4.5v3.2c-1.6.1-3-.4-4.5-1.3v6.3c0 4-3.4 6.8-7.3 6.2-3.6-.6-5.8-4.1-4.9-7.6.8-3 3.8-4.8 6.9-4.3v3.4c-1.5-.5-3.2.3-3.6 1.9-.4 1.5.6 3 2.1 3.2 1.6.2 3-1 3-2.6V2z"/></svg></a>
-          <a href="mailto:hallo@example.com" aria-label="E-Mail"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v.4l7 4.6 7-4.6V7zm14 2.8-7 4.6-7-4.6V17h14z"/></svg></a>
-        </div>
-      </div>
+    <section id="kontakt" class="contact">
+      <p class="orn">✦</p>
+      <h2>Kontakt</h2>
+      <p>Für Anfragen und Auftragsarbeiten:</p>
+      <a class="mail" href="mailto:hallo@example.com">hallo@example.com</a>
+      <ul class="links">
+        <li><a href="https://www.ebay.de/" target="_blank" rel="noopener">eBay</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
     </section>
   </main>
 
