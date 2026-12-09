@@ -29,7 +29,7 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); text-shadow: 0 0 18px var(--glow); }
 }
 .hud { display: flex; align-items: center; gap: 14px; }
 .lives { display: flex; gap: 4px; }
-.lives svg { width: 17px; height: 15px; fill: var(--pink); filter: drop-shadow(0 0 4px var(--glow)); }
+.lives svg { width: 14px; height: 18px; fill: var(--pink); filter: drop-shadow(0 0 4px var(--glow)); }
 .brand { font: 700 1.1rem "Cinzel Decorative", serif; text-decoration: none; }
 .nav nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
 .nav nav a { text-decoration: none; color: var(--muted); font-size: .78rem; text-transform: uppercase; transition: color .2s; }
@@ -57,7 +57,7 @@ section { padding: clamp(64px, 10vw, 130px) max(5vw, 16px); max-width: 1100px; m
 @keyframes twinkle { 50% { opacity: .55; transform: scale(.88); } }
 .tag { color: var(--muted); font-size: .8rem; text-transform: uppercase; margin: 0 0 28px; }
 .btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
-.cursor { width: 17px; height: 15px; fill: var(--pink); animation: blink 1s steps(1) infinite; }
+.cursor { width: 16px; height: 20px; fill: var(--pink); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* Pixel buttons */
@@ -82,7 +82,7 @@ section { padding: clamp(64px, 10vw, 130px) max(5vw, 16px); max-width: 1100px; m
 .filters button { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 10px 0; min-height: 44px; font-size: .78rem; text-transform: uppercase; }
 .filters button:hover { color: var(--ink); }
 .filters button[aria-selected="true"] { color: var(--pink); text-shadow: 0 0 8px var(--glow); }
-.filters button[aria-selected="true"]::before { content: "♥ "; }
+.filters button[aria-selected="true"]::before { content: "✦ "; }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 40px 28px; }
 .tile { margin: 0; cursor: zoom-in; }
