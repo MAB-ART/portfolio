@@ -1,24 +1,24 @@
 // ===== Deine Werke =====
 // So fügst du ein Bild hinzu: Lege das Foto in den Ordner "images"
 // und ergänze unten eine Zeile, z. B.:
-//   { src: "images/hase.jpg", title: "Hase Lotte", category: "Plüschtiere" },
+//   { src: "images/bunny.jpg", title: "Bunny Lotte", category: "Plush" },
 // Die Kategorien werden automatisch zu Filtern.
 const ARTWORK = [
-  { src: "", title: "Kuschelhase", category: "Plüschtiere" },
-  { src: "", title: "Kleiner Bär", category: "Plüschtiere" },
-  { src: "", title: "Hühnchen", category: "Plüschtiere" },
-  { src: "", title: "Kätzchen", category: "Plüschtiere" },
-  { src: "", title: "Schlüsselanhänger", category: "Handarbeit" },
-  { src: "", title: "Gehäkelte Blumen", category: "Handarbeit" },
-  { src: "", title: "Geschenkset", category: "Handarbeit" },
-  { src: "", title: "Skizze", category: "Kunst" },
+  { src: "", title: "Cuddly bunny", category: "Plush" },
+  { src: "", title: "Little bear", category: "Plush" },
+  { src: "", title: "Little chicken", category: "Plush" },
+  { src: "", title: "Kitten", category: "Plush" },
+  { src: "", title: "Keychain", category: "Crafts" },
+  { src: "", title: "Crochet flowers", category: "Crafts" },
+  { src: "", title: "Gift set", category: "Crafts" },
+  { src: "", title: "Sketch", category: "Art" },
 ];
 
 {
   const placeholder = () => {
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500'><rect width='400' height='500' fill='#1d1b1c'/>` +
       `<path d='M200 225l10 25-10 25-10-25z' fill='#4a4547'/>` +
-      `<text x='200' y='320' font-family='serif' font-size='18' letter-spacing='3' fill='#6b6466' text-anchor='middle'>FOTO FOLGT</text></svg>`;
+      `<text x='200' y='320' font-family='serif' font-size='18' letter-spacing='3' fill='#6b6466' text-anchor='middle'>PHOTO COMING SOON</text></svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   };
   const items = ARTWORK.map(a => ({ ...a, url: a.src || placeholder() }));
@@ -27,7 +27,7 @@ const ARTWORK = [
   const filters = document.querySelector(".filters");
   let visible = items;
   const render = cat => {
-    visible = cat === "Alle" ? items : items.filter(a => a.category === cat);
+    visible = cat === "All" ? items : items.filter(a => a.category === cat);
     gallery.innerHTML = "";
     visible.forEach((a, i) => {
       const fig = document.createElement("figure");
@@ -44,14 +44,14 @@ const ARTWORK = [
     });
     filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.textContent === cat));
   };
-  ["Alle", ...new Set(items.map(a => a.category))].forEach(cat => {
+  ["All", ...new Set(items.map(a => a.category))].forEach(cat => {
     const b = document.createElement("button");
     b.textContent = cat;
     b.setAttribute("role", "tab");
     b.addEventListener("click", () => render(cat));
     filters.appendChild(b);
   });
-  render("Alle");
+  render("All");
 
   // Lightbox
   const lb = document.getElementById("lightbox");
