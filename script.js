@@ -1,17 +1,18 @@
 // ===== Deine Werke =====
 // So fügst du ein Bild hinzu: Lege das Foto in den Ordner "images"
 // und ergänze unten eine Zeile, z. B.:
-//   { src: "images/bunny.jpg", title: "Bunny Lotte", category: "Plush" },
+//   { src: "images/bunny.jpg", title: "Bunny Lotte", category: "3D" },
 // Die Kategorien werden automatisch zu Filtern.
 const ARTWORK = [
-  { src: "", title: "Cuddly bunny", category: "Plush" },
-  { src: "", title: "Little bear", category: "Plush" },
-  { src: "", title: "Little chicken", category: "Plush" },
-  { src: "", title: "Kitten", category: "Plush" },
-  { src: "", title: "Keychain", category: "Crafts" },
-  { src: "", title: "Crochet flowers", category: "Crafts" },
-  { src: "", title: "Gift set", category: "Crafts" },
-  { src: "", title: "Sketch", category: "Art" },
+  { src: "", title: "3D model", category: "3D" },
+  { src: "", title: "3D scene", category: "3D" },
+  { src: "", title: "Illustration", category: "Digital Art" },
+  { src: "", title: "Character art", category: "Digital Art" },
+  { src: "", title: "Pixel scene", category: "Pixel Art" },
+  { src: "", title: "Pixel sprite", category: "Pixel Art" },
+  { src: "", title: "2D animation", category: "Animation" },
+  { src: "", title: "Campaign", category: "Marketing" },
+  { src: "", title: "Website", category: "Web" },
 ];
 
 // ===== Playground: projects made just for fun =====
