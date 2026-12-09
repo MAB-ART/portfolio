@@ -140,3 +140,6 @@ section { padding: clamp(64px, 10vw, 130px) max(5vw, 16px); max-width: 1100px; m
     .lb-prev, .lb-next { position: absolute; bottom: 14px; }
   .lb-prev { left: 14px; } .lb-next { right: 14px; }
 }
+
+/* Image protection: no right-click save, drag or long-press save */
+.tile img, .lightbox img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }

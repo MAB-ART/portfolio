@@ -88,6 +88,12 @@ const PLAYGROUND = [
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // Image protection: block right-click and dragging on artwork
+  ["contextmenu", "dragstart"].forEach(ev => document.addEventListener(ev, e => {
+    if (e.target.closest && e.target.closest(".tile, .lightbox figure, .photo")) e.preventDefault();
+  }));
+
+
   // Menu: star beside the section you are in
   const navLinks = [...document.querySelectorAll(".nav nav a[href^='#']")];
   const navTargets = navLinks.map(l => document.querySelector(l.getAttribute("href")));
