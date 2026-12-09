@@ -87,6 +87,17 @@ const PLAYGROUND = [
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // Menu: star beside the section you are in
+  const navLinks = [...document.querySelectorAll(".nav nav a[href^='#']")];
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  navLinks.forEach(l => { const t = document.querySelector(l.getAttribute("href")); if (t) navObserver.observe(t); });
+
+
   // Starfield + glowing wireframe landscape
   const cv = document.getElementById("sky");
   if (cv && cv.getContext) {
