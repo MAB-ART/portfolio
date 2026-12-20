@@ -10,6 +10,7 @@ const ARTWORK = [
   { src: "images/flower-crown-portrait.jpg", title: "Flower crown portrait", category: "Digital Art" },
   { src: "images/winter-officer.jpg", title: "Winter officer", category: "Digital Art", tag: "Commission" },
   { src: "images/renaissance-portrait-red-beret.jpg", title: "Renaissance portrait with red beret", category: "Digital Art", tag: "Commission" },
+  { src: "images/scenery-cliffs.jpg", title: "Scenery: cliffs and meadow", category: "Digital Art" },
   { src: "images/lady-with-a-book.jpg", title: "Lady with a book", category: "Pixel Art" },
   { src: "", title: "Pixel sprite", category: "Pixel Art" },
   { src: "", title: "2D animation", category: "Animation" },
